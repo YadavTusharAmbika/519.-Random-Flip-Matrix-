@@ -1,0 +1,37 @@
+below code is in C++ 
+
+
+
+
+class Solution {
+public:
+    int rows, cols;
+    int total;  // total remaining 0 cells
+    unordered_map<int, int> mp;
+
+    Solution(int m, int n) {
+        rows = m;
+        cols = n;
+        total = m * n;
+    }
+
+    vector<int> flip() {
+        // Step 1: pick random index from remaining cells
+        int r = rand() % total;
+        total--;
+
+        // Step 2: find actual index
+        int idx = mp.count(r) ? mp[r] : r;
+
+        // Step 3: move last available index into r's place
+        mp[r] = mp.count(total) ? mp[total] : total;
+
+        // Step 4: convert 1D index to 2D
+        return { idx / cols, idx % cols };
+    }
+
+    void reset() {
+        mp.clear();
+        total = rows * cols;
+    }
+};
